@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ماجراجویی علوم پنجم | چشم و گوش</title>
+<style>
+:root{--bg:#101827;--panel:#19263a;--panel2:#22344d;--gold:#ffc857;--cyan:#55d6e8;--green:#62d69b;--white:#f4f7fb;--muted:#b9c7d9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#253c59,#101827 60%);color:var(--white);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:920px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.logo{font-size:1.1rem;font-weight:bold;color:var(--gold)}.pill{background:#ffffff15;padding:8px 12px;border-radius:30px;color:var(--muted);font-size:.85rem}
+.card{background:linear-gradient(145deg,rgba(28,43,65,.84),rgba(20,32,51,.84));border:1px solid #ffffff20;border-radius:22px;padding:clamp(18px,4vw,30px);margin:18px 0;box-shadow:0 16px 40px #0005}
+h1,h2{margin-top:0}h1{font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.5}h2{color:var(--cyan)}p{line-height:2;color:var(--muted)}
+label{display:block;margin:14px 0 7px;color:#dce8f7}input{width:100%;padding:14px;border-radius:12px;border:1px solid #ffffff30;background:#0e1929;color:white;font:inherit}
+button{font:inherit;border:0;border-radius:13px;padding:13px 20px;background:var(--gold);color:#182235;font-weight:bold;cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}.secondary{background:#ffffff18;color:white;border:1px solid #ffffff30}.green{background:var(--green)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.fact{background:#ffffff0b;border:1px solid #ffffff18;padding:15px;border-radius:15px;line-height:1.9}.fact b{color:var(--gold)}
+.progress{height:9px;background:#ffffff18;border-radius:9px;overflow:hidden;margin:12px 0}.bar{height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));width:0;transition:.3s}
+.question{font-size:1.2rem;line-height:2;color:white}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}.option{background:#ffffff10;border:1px solid #ffffff25;color:white;text-align:right;border-radius:14px;padding:14px;cursor:pointer}.option.selected{border:2px solid var(--gold);background:#ffc85720}.option small{color:var(--cyan);font-weight:bold;margin-left:8px}
+.gear-area{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;background:#0c1726;border-radius:18px;padding:18px}
+.gearbox{width:170px;height:170px;position:relative;border-radius:24px;background:linear-gradient(145deg,#43546a,#172437);box-shadow:inset 5px 5px 12px #ffffff30,inset -8px -8px 15px #0008,0 10px 22px #0008}
+.geargrid{position:absolute;inset:14px 48px;display:grid;grid-template-columns:1fr;grid-template-rows:repeat(4,1fr);gap:5px}
+.gearpos{border:1px solid #ffffff30;border-radius:7px;display:grid;place-items:center;color:#dce6f2;font-weight:bold;font-size:.9rem}
+.stick{position:absolute;width:11px;height:78px;left:calc(50% - 5px);top:12%;transform-origin:50% 8px;transform:translateY(-8px) rotate(var(--angle,0deg));background:linear-gradient(90deg,#9eabb8,#f5f8fb,#566477);border-radius:9px;box-shadow:3px 3px 8px #0009;transition:.2s;z-index:3}
+.knob{position:absolute;width:36px;height:36px;top:-15px;left:-12px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#8997a8 35%,#202c3b 75%);box-shadow:0 4px 8px #0009}
+.gear-read{font-size:1.1rem;text-align:center}.gear-read strong{font-size:2rem;color:var(--gold)}
+.note{font-size:.85rem;color:var(--muted)}
+.result{padding:15px;border-radius:14px;background:#ffffff10;line-height:1.9;margin-top:12px}
+.minecraft{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(circle at 50% 5%,#e5fbff 0,#79c9ff 28%,#397fc1 62%,#182c55 100%);border:2px solid #a9eaff;border-radius:18px;padding:18px;color:#172235;min-height:340px;box-shadow:0 0 25px #55d6e888,inset 0 0 35px #fff5;perspective:900px}
+.minecraft:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(135deg,#ffffff12 0 2px,transparent 2px 18px);animation:dimension 9s linear infinite}
+.minecraft:after{content:"✦  ✧      ✦       ✧   ✦";position:absolute;inset:18px 8px auto;color:#fff;font-size:24px;letter-spacing:15px;text-shadow:0 0 12px white;animation:twinkle 2s ease-in-out infinite alternate;z-index:-1}
+@keyframes dimension{to{transform:translate3d(35px,-25px,80px) rotate(3deg)}}
+@keyframes twinkle{to{opacity:.35;transform:translateY(8px) scale(1.08)}}
+@keyframes floatblock{0%,100%{transform:translateY(0) rotateY(-12deg)}50%{transform:translateY(-10px) rotateY(12deg)}}
+.minecraft .minehud{position:relative;z-index:2;color:#fff;text-shadow:2px 2px 3px #18304c,0 0 10px #00d9ff}
+.minecraft .minegrid{position:relative;z-index:2;transform:rotateX(8deg);filter:drop-shadow(0 14px 8px #08182b88)}
+.minecraft .block{border:2px solid #d5f7ff88;border-radius:7px;background:linear-gradient(145deg,#b2ed6a 0 25%,#579c3c 26% 70%,#315d2e 71%);box-shadow:inset -6px -6px #0003,inset 4px 4px #ffffff55,0 6px 0 #284d35;transition:transform .2s,filter .2s;animation:floatblock 3s ease-in-out infinite}
+.minecraft .block:nth-child(3n){animation-delay:.4s}.minecraft .block:nth-child(3n + 1){animation-delay:.8s}
+.minecraft .block:hover{transform:translateY(-7px) scale(1.06);filter:brightness(1.25)}
+.minecraft .block.broken{background:linear-gradient(145deg,#d9f8ff,#78b7d1);box-shadow:inset -5px -5px #0002;opacity:.9}
+.minegrid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;max-width:440px;margin:20px auto}.block{aspect-ratio:1;border:2px solid #0003;border-radius:5px;background:linear-gradient(135deg,#8bca58,#477d35);box-shadow:inset -4px -4px #0002;cursor:pointer;font-size:1.3rem}.block.broken{background:#b9d7e5;opacity:.5}.minehud{text-align:center;font-weight:bold}.hidden{display:none!important}
+footer{text-align:center;color:#8fa2b9;font-size:.8rem;padding:15px}
+@media(max-width:480px){.options{grid-template-columns:1fr}.gearbox{width:150px;height:150px}.wrap{padding:12px}}
+
+.skeleton-bg{position:fixed;z-index:0;pointer-events:none;right:1vw;top:50%;width:min(48vw,430px);height:min(92vh,820px);transform:translateY(-50%);opacity:.48;filter:drop-shadow(0 0 16px #55d6e8)}
+.skeleton-bg svg{width:100%;height:100%;overflow:visible}
+.wrap{position:relative;z-index:2}
+@media(max-width:600px){.skeleton-bg{right:-8px;width:58vw;height:76vh;opacity:.34}}
+</style></head>
+<body>
+<div class="skeleton-bg" aria-hidden="true">
+<svg viewBox="0 0 220 620" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#bcefff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- skull and jaw -->
+  <path d="M82 24 Q110 4 138 24 Q154 42 145 76 Q139 95 110 99 Q81 95 75 76 Q66 42 82 24Z"/>
+  <path d="M84 76 Q110 91 136 76 M91 49 Q99 42 106 50 M114 50 Q123 42 131 49"/>
+  <path d="M106 58 L110 68 L114 58 M96 85 L96 96 M110 88 L110 99 M124 85 L124 96"/>
+  <!-- spine -->
+  <path d="M110 100 L110 245 L110 330 L110 405"/>
+  <g stroke-width="4">
+    <path d="M100 112 Q110 106 120 112 M100 128 Q110 122 120 128 M100 144 Q110 138 120 144 M100 160 Q110 154 120 160 M100 176 Q110 170 120 176 M100 192 Q110 186 120 192 M100 208 Q110 202 120 208 M100 224 Q110 218 120 224 M100 240 Q110 234 120 240"/>
+  </g>
+  <!-- rib cage -->
+  <path d="M110 116 Q78 104 66 132 Q55 158 76 181 Q91 193 110 184"/>
+  <path d="M110 116 Q142 104 154 132 Q165 158 144 181 Q129 193 110 184"/>
+  <path d="M110 132 Q80 120 72 143 M110 149 Q80 139 75 160 M110 166 Q87 160 83 177"/>
+  <path d="M110 132 Q140 120 148 143 M110 149 Q140 139 145 160 M110 166 Q133 160 137 177"/>
+  <!-- shoulders and arms -->
+  <circle cx="65" cy="116" r="13"/><circle cx="155" cy="116" r="13"/>
+  <path d="M65 116 L43 190 L30 265 M155 116 L177 190 L190 265"/>
+  <circle cx="43" cy="190" r="8"/><circle cx="177" cy="190" r="8"/>
+  <path d="M30 265 L23 315 M190 265 L197 315"/>
+  <path d="M23 315 L12 333 M23 315 L26 339 M23 315 L38 331 M197 315 L182 331 M197 315 L194 339 M197 315 L208 333"/>
+  <!-- pelvis -->
+  <path d="M110 245 Q83 230 72 251 Q69 280 92 296 L110 285 L128 296 Q151 280 148 251 Q137 230 110 245Z"/>
+  <path d="M110 245 L110 285 M82 258 Q94 276 110 285 M138 258 Q126 276 110 285"/>
+  <!-- legs -->
+  <path d="M88 289 L78 390 L69 490 M132 289 L142 390 L151 490"/>
+  <circle cx="78" cy="390" r="9"/><circle cx="142" cy="390" r="9"/>
+  <path d="M69 490 L62 555 L45 575 L85 575 L76 555 M151 490 L158 555 L175 575 L135 575 L144 555"/>
+  <!-- bone joints -->
+  <circle cx="88" cy="289" r="8"/><circle cx="132" cy="289" r="8"/>
+</svg>
+</div>
+<main class="wrap">
+<div class="top"><div class="logo">🚛 دنده‌یکِ علوم پنجم</div><div class="pill" id="playerTag">آماده‌ی ماجراجویی؟</div></div>
+<section id="profile" class="card">
+<h1>🎮 به مسابقه‌ی علوم خوش آمدی!</h1><p>اول مشخصاتت را وارد کن تا سفر علمی‌ات شروع شود.</p>
+<label>نام</label><input id="first" placeholder="نام بازیکن">
+<label>نام خانوادگی</label><input id="last" placeholder="نام خانوادگی">
+<label>نام کلاس</label><input id="className" placeholder="مثلاً پنجم الف">
+<label>نام ماشین موردعلاقه 🚗 (اختیاری)</label><input id="car" placeholder="دلبخواهی؛ می‌توانی خالی بگذاری">
+<div class="actions"><button onclick="startLearning()">شروع ماجراجویی ←</button></div>
+</section>
+<section id="lesson" class="card hidden">
+<h1>📚 ایستگاه آموزش: چشم و گوش</h1><p>این خلاصه بر اساس صفحه‌های کتابی است که فرستادی. با دقت بخوان؛ بعد ۲۰ سؤال داری.</p>
+<div class="grid">
+<div class="fact"><b>👂 گوش و شنیدن</b><br>لاله‌ی گوش صدا را جمع می‌کند و آن را به مجرای شنوایی می‌فرستد. صدا پرده‌ی گوش را می‌لرزاند؛ استخوانچه‌های کوچک این لرزش را منتقل می‌کنند. بخش حلزونی گوش پیام را از راه عصب شنوایی به مغز می‌فرستد.</div>
+<div class="fact"><b>🦻 مراقبت از گوش</b><br>چیزهای نوک‌تیز را وارد گوش نکن. در گوش کسی چیزی نریز یا ضربه نزن. صدای وسایل صوتی و تصویری را بیش از حد بلند نکن. جرم گوش را پزشک یا متخصص خارج می‌کند.</div>
+<div class="fact"><b>👁️ چشم و دیدن</b><br>نور از جسم به چشم می‌رسد. عدسی نور را روی شبکیه متمرکز می‌کند و تصویر روی شبکیه تشکیل می‌شود. سلول‌های ویژه‌ی شبکیه پیام را از راه عصب بینایی به مغز می‌فرستند.</div>
+<div class="fact"><b>🔎 مردمک و نور</b><br>در نور زیاد، مردمک تنگ‌تر و در نور کم، گشادتر می‌شود تا مقدار نور ورودی به چشم تنظیم شود.</div>
+<div class="fact"><b>🕶️ مراقبت از چشم</b><br>پلک‌ها و مژه‌ها از چشم محافظت می‌کنند. اشک سطح چشم را مرطوب نگه می‌دارد و به پاک شدن آن کمک می‌کند. برای دیدن نوشته‌ی دور یا نزدیک، فاصله‌ی مناسب را رعایت کن.</div>
+<div class="fact"><b>👓 عدسی کمکی</b><br>عدسی عینک به بعضی افراد کمک می‌کند نوشته‌ها یا اجسام را واضح‌تر ببینند.</div>
+</div><div class="actions"><button onclick="beginQuiz()">بریم سراغ سؤالات 🚦</button></div>
+</section>
+<section id="quiz" class="card hidden">
+<div class="top"><span class="pill" id="qCount">سؤال ۱ از ۲۰</span><span class="pill">درست‌ها: <b id="score">۰</b></span></div><div class="progress"><div class="bar" id="bar"></div></div>
+<div class="question" id="question"></div><div class="options" id="options"></div>
+<div class="gear-area"><div class="gearbox"><div class="geargrid"><div class="gearpos">۱</div><div class="gearpos">۲</div><div class="gearpos">۳</div><div class="gearpos">۴</div></div><div class="stick" id="stick"><div class="knob"></div></div></div>
+<div class="gear-read">دنده‌ی انتخابی<br><strong id="gearNum">۰</strong><div class="note">دسته‌دنده را با دکمه‌های زیر جابه‌جا کن</div></div></div>
+<div class="actions" style="justify-content:center"><button class="secondary" onclick="moveGear(-1)">◀ دنده قبلی</button><button class="secondary" onclick="moveGear(1)">دنده بعدی ▶</button><button id="submit" class="green" onclick="submitAnswer()" disabled>ثبت پاسخ</button></div>
+<div id="feedback" class="result hidden"></div>
+</section>
+<section id="finish" class="card hidden"><h1>🏁 پایان آزمون!</h1><div id="finalText" class="result"></div><div class="actions"><button id="rewardBtn" class="green hidden" onclick="openReward()">باز کردن جایزه‌ی ماینکرفت ⛏️</button><button class="secondary" onclick="location.reload()">شروع دوباره</button></div></section>
+<section id="reward" class="card hidden"><h1>⛏️ جایزه‌ی ماینکرفتی باز شد!</h1><p style="color:#25384b">روی بلوک‌های چمن بزن و گنج‌ها را پیدا کن. هر بلوک شکسته‌شده یک امتیاز دارد!</p><div class="minecraft"><div class="minehud">بلوک‌های شکسته: <span id="mined">۰</span> / ۱۸</div><div class="minegrid" id="minegrid"></div><div class="minehud" id="mineMsg">برای شروع، بلوک‌ها را لمس کن!</div></div></section>
+<footer>بازی آموزشی علوم پنجم • اجرا روی گوشی و کامپیوتر • بدون نیاز به اینترنت</footer>
+</main>
+<script>
+const questions=[["لاله‌ی گوش چه کاری انجام می‌دهد؟",["صداها را جمع‌آوری و به مجرای شنوایی هدایت می‌کند","لرزش صدا را به پیام عصبی تبدیل می‌کند","پیام شنوایی را مستقیماً به مغز می‌فرستد","فشار هوا را در گوش میانی تنظیم می‌کند"],0],["صدا پس از ورود به مجرای شنوایی به کدام بخش برخورد می‌کند؟",["استخوانچه‌های گوش میانی","پرده‌ی گوش","بخش حلزونی گوش","عصب شنوایی"],1],["لرزش پرده‌ی گوش به کمک چه چیزی منتقل می‌شود؟",["مجرای شنوایی و لاله‌ی گوش","عصب شنوایی و حلزون","استخوانچه‌های کوچک گوش","مردمک و عدسی"],2],["بخش حلزونی گوش پیام شنوایی را از راه کدام عصب می‌فرستد؟",["عصب بینایی","عصب شنوایی","عصب بویایی","عصب حرکتی"],1],["پیام‌های شنوایی سرانجام به کجا فرستاده می‌شوند؟",["مغز برای تشخیص صدا","پرده‌ی گوش برای تقویت لرزش","لاله‌ی گوش برای جمع‌آوری صدا","مجرای شنوایی برای انتقال دوباره"],0],["کدام کار برای مراقبت از گوش درست است؟",["تمیز کردن گوش با جسم باریک","کم کردن صدای هدفون و دوری از صدای بلند","شست‌وشوی گوش با هر مایعی","خارج کردن جرم گوش با وسیله‌ی نوک‌تیز"],1],["چرا نباید چیزی را داخل گوش فرو کنیم؟",["ممکن است به پرده یا بخش‌های ظریف گوش آسیب بزند","چون مانع جمع شدن صدا توسط لاله‌ی گوش می‌شود","چون باعث گشاد شدن مردمک چشم می‌شود","چون پیام عصب بینایی را مختل می‌کند"],0],["چه کسی باید جرم اضافی گوش را خارج کند؟",["هر فرد بزرگ‌تری از خانواده","خود فرد با گوش‌پاک‌کن یا سنجاق","پزشک یا متخصص","دوست یا هم‌کلاسی"],2],["کدام بخش چشم نور را روی شبکیه متمرکز می‌کند؟",["مردمک","عدسی","عنبیه","عصب بینایی"],1],["تصویر جسم در کدام بخش چشم تشکیل می‌شود؟",["شبکیه","عدسی","مردمک","عصب بینایی"],0],["پیام بینایی از راه کدام عصب به مغز می‌رود؟",["عصب شنوایی","عصب بینایی","عصب حرکتی","عصب بویایی"],1],["سلول‌های ویژه‌ی دریافت نور در کجا قرار دارند؟",["در عدسی و مردمک","در عصب بینایی","در شبکیه","در پلک و مژه"],2],["در نور زیاد، مردمک چشم چه تغییری می‌کند؟",["گشاد می‌شود تا نور بیشتری وارد شود","تنگ می‌شود تا نور کمتری وارد شود","اندازه‌اش ثابت می‌ماند","کاملاً بسته می‌شود و دید قطع می‌شود"],1],["در نور کم، مردمک چشم چه تغییری می‌کند؟",["گشاد می‌شود تا نور بیشتری وارد شود","تنگ می‌شود تا نور کمتری وارد شود","به شکل بیضی درمی‌آید","تغییری نمی‌کند"],0],["وظیفه‌ی مردمک چیست؟",["متمرکز کردن تصویر روی شبکیه","تنظیم مقدار نور ورودی به چشم","فرستادن پیام بینایی به مغز","مرطوب نگه داشتن سطح چشم"],1],["کدام بخش از چشم با پلک زدن از چشم محافظت می‌کند؟",["شبکیه","عدسی","پلک‌ها","عصب بینایی"],2],["اشک چه کمکی به چشم می‌کند؟",["سطح چشم را مرطوب می‌کند و به پاک شدن آن کمک می‌کند","نور را روی شبکیه متمرکز می‌کند","پیام بینایی را به مغز می‌رساند","مقدار نور ورودی را تنظیم می‌کند"],0],["مژه‌ها و پلک‌ها چه نقشی دارند؟",["تنظیم مقدار نور ورودی به چشم","محافظت از چشم در برابر گردوغبار و عوامل بیرونی","تشکیل تصویر روی شبکیه","انتقال پیام بینایی به مغز"],1],["عدسی عینک به بعضی افراد چه کمکی می‌کند؟",["واضح‌تر دیدن اجسام و نوشته‌ها","تنظیم مستقیم اندازه‌ی مردمک","تقویت پیام عصب شنوایی","مرطوب نگه داشتن سطح چشم"],0],["برای دیدن نوشته‌ی روی میز، کدام کار مناسب‌تر است؟",["نزدیک کردن چشم تا حد ممکن به کاغذ","رعایت فاصله‌ی مناسب از نوشته و نور کافی","نگاه کردن به نوشته در تاریکی","خیره شدن طولانی بدون پلک زدن"],1]];
+let index=0,score=0,gear=0,locked=false,answers=[];
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+function show(id){["profile","lesson","quiz","finish","reward"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id))}
+function startLearning(){let a=["first","last","className"].map(x=>document.getElementById(x).value.trim());if(a.some(x=>!x)){alert("لطفاً نام، نام خانوادگی و کلاس را وارد کن.");return}let car=document.getElementById("car").value.trim()||"دلبخواهی";document.getElementById("playerTag").textContent=a[0]+" "+a[1]+" • "+a[2]+" • ماشین: "+car;show("lesson")}
+function beginQuiz(){show("quiz");render()}
+function render(){window.scrollTo({top:0,behavior:"smooth"});document.getElementById("quiz").scrollIntoView({behavior:"smooth",block:"start"});locked=false;gear=0;document.getElementById("qCount").textContent=`سؤال ${fa(index+1)} از ۲۰`;document.getElementById("score").textContent=fa(score);document.getElementById("bar").style.width=(index/20*100)+"%";document.getElementById("question").textContent=questions[index][0];document.getElementById("feedback").classList.add("hidden");document.getElementById("submit").disabled=true;document.getElementById("options").innerHTML=questions[index][1].map((v,i)=>`<button class="option" id="opt${i}" onclick="choose(${i})"><small>${fa(i+1)}.</small>${v}</button>`).join("");updateGear()}
+function choose(i){if(locked)return;gear=i+1;document.querySelectorAll(".option").forEach((e,j)=>e.classList.toggle("selected",j===i));updateGear();document.getElementById("submit").disabled=false}
+function moveGear(dir){if(locked)return;gear=Math.max(1,Math.min(4,(gear||1)+dir));document.querySelectorAll(".option").forEach((e,j)=>e.classList.toggle("selected",j===gear-1));updateGear();document.getElementById("submit").disabled=false}
+function updateGear(){document.getElementById("gearNum").textContent=fa(gear);let tops={0:"12%",1:"12%",2:"34%",3:"56%",4:"78%"};document.getElementById("stick").style.setProperty("--angle","0deg");document.getElementById("stick").style.left="calc(50% - 5px)";document.getElementById("stick").style.top=tops[gear]}
+function submitAnswer(){if(!gear||locked)return;locked=true;let ok=gear-1===questions[index][2];if(ok)score++;answers.push(ok);document.getElementById("score").textContent=fa(score);document.getElementById("bar").style.width=((index+1)/20*100)+"%";let f=document.getElementById("feedback");f.classList.remove("hidden");f.innerHTML=ok?"<b style='color:#62d69b'>آفرین! پاسخ درست بود 🎉</b>":"<b style='color:#ff9b9b'>این پاسخ درست نبود.</b> پاسخ درست: "+fa(questions[index][2]+1)+" - "+questions[index][1][questions[index][2]];document.getElementById("submit").textContent=index===19?"دیدن نتیجه‌ی آزمون":"سؤال بعدی ←";document.getElementById("submit").disabled=false;document.getElementById("submit").onclick=next}
+function next(){if(index<19){index++;document.getElementById("submit").textContent="ثبت پاسخ";document.getElementById("submit").onclick=submitAnswer;render()}else finish()}
+function finish(){show("finish");document.getElementById("finalText").innerHTML=`${document.getElementById("playerTag").textContent}<br><b>نتیجه: ${fa(score)} پاسخ درست از ۲۰ سؤال</b><br>`+(score>=15?"تبریک! شرط ۱۵ پاسخ درست را به دست آوردی. حالا جایزه‌ات باز می‌شود!":"این بار به ۱۵ پاسخ درست نرسیدی. می‌توانی دوباره آزمون بدهی و تلاش کنی.");if(score>=15)document.getElementById("rewardBtn").classList.remove("hidden")}
+function openReward(){show("reward");let grid=document.getElementById("minegrid");grid.innerHTML="";for(let i=0;i<18;i++){let b=document.createElement("button");b.className="block";b.textContent="🌿";b.onclick=()=>{if(b.classList.contains("broken"))return;b.classList.add("broken");b.textContent=["💎","🪙","🪨","✨"][Math.floor(Math.random()*4)];let n=document.querySelectorAll(".block.broken").length;document.getElementById("mined").textContent=fa(n);document.getElementById("mineMsg").textContent=n===18?"گنج‌یابی تمام شد! قهرمان علوم و ماینکرفت! 🏆":"آفرین! یکی دیگر از بلوک‌ها را پیدا کن."};grid.appendChild(b)}}
+</script></body></html>
